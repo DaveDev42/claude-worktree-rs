@@ -4,18 +4,22 @@ This document tracks remaining planned features and enhancements.
 
 ## Open
 
-### Infrastructure / CI
+## Shipped recently (for context)
 
-- [ ] **Provision `RELEASE_PLEASE_TOKEN` repo secret.** The
-  `release-please.yml` workflow now prefers a maintainer-supplied PAT
-  (fine-grained: `Contents: r/w` + `Pull requests: r/w` on this repo;
-  or classic with `repo`) and falls back to `GITHUB_TOKEN` when unset.
-  With the PAT, release-please's push to the release-PR branch
-  triggers `pull_request` CI normally; without it, the release PR
-  stays BLOCKED on required status checks (e.g. PR #168 currently)
-  until someone closes-and-reopens it. A single fine-grained PAT can
-  be scoped to both this repo and `DaveDev42/nokhwa` (same issue
-  there) — see `nokhwa/TODO.md` for the matching item.
+- **`RELEASE_PLEASE_TOKEN` PAT + ruleset signature rule — cascade
+  verified end-to-end** (2026-05-17, v0.1.11) — added PAT-preferred
+  token to `release-please.yml` (#169, falls back to `GITHUB_TOKEN`
+  when secret unset), registered classic PAT with `public_repo` scope
+  as `RELEASE_PLEASE_TOKEN` repo secret, and removed
+  `required_signatures` from the "Protect default branch" ruleset
+  (release-please bot commits are unsigned by construction; squash-
+  merges to main are still auto-signed by GitHub web-flow, so main's
+  verified-history posture is preserved). Verified on v0.1.11
+  release PR #170: release-please pushed → all 7 required checks
+  (ci-gate / test×3 / lint / msrv / audit) auto-triggered → merged
+  cleanly with no close/reopen + no admin override. Closes the
+  pattern that left PR #168 (v0.1.10) BLOCKED until manual
+  intervention.
 
 ## Known Issues
 
